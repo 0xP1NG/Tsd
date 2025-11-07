@@ -1,0 +1,159 @@
+Practical 1: WAP to create a class student with attributes like name, roll no, and marks. Implement a constructor to set these values and a method to print them.
+class Student {
+    String name;
+    int rollNo;
+    float marks;
+
+    Student(String n, int r, float m) {
+        name = n;
+        rollNo = r;
+        marks = m;
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Marks: " + marks);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student("Rahul", 101, 89.5f);
+        s1.display();
+    }
+}
+
+
+
+
+
+
+Practical 2: WAP that takes an array of integers as input. Use a for loop to iterate through it. Calculate the total and the average of the elements, and count the numbers that are greater than and smaller than the average calculated.
+import java.util.Scanner;
+
+class ArrayStats {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        
+        System.out.println("Enter " + n + " integers:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int total = 0;
+        for (int i = 0; i < n; i++) {
+            total += arr[i];
+        }
+
+        double average = (double) total / n;
+        int greater = 0, smaller = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] > average)
+                greater++;
+            else if (arr[i] < average)
+                smaller++;
+        }
+
+        System.out.println("Total: " + total);
+        System.out.println("Average: " + average);
+        System.out.println("Numbers greater than average: " + greater);
+        System.out.println("Numbers smaller than average: " + smaller);
+    }
+}
+
+
+
+
+Practical 3: WAP to create a class with a static method to reverse a given string and to check if the string is palindrome.
+import java.util.Scanner;
+
+class StringUtil {
+    static String reverse(String str) {
+        String rev = "";
+        for (int i = str.length() - 1; i >= 0; i--) {
+            rev += str.charAt(i);
+        }
+        return rev;
+    }
+
+    static boolean isPalindrome(String str) {
+        return str.equalsIgnoreCase(reverse(str));
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+
+        String reversed = reverse(input);
+        System.out.println("Reversed string: " + reversed);
+
+        if (isPalindrome(input))
+            System.out.println("It is a palindrome.");
+        else
+            System.out.println("It is not a palindrome.");
+    }
+}
+
+
+
+Practical 4: WAP to read content from an input text file. And write a copy of that content in uppercase to a new file. Use FileReader and FileWriter to handle potential IOExceptions.
+import java.io.*;
+
+class FileCopyUppercase {
+    public static void main(String[] args) {
+        try {
+            FileReader fr = new FileReader("input.txt");
+            FileWriter fw = new FileWriter("output.txt");
+
+            int ch;
+            while ((ch = fr.read()) != -1) {
+                fw.write(Character.toUpperCase((char) ch));
+            }
+
+            fr.close();
+            fw.close();
+
+            System.out.println("File copied successfully in uppercase.");
+        } catch (IOException e) {
+            System.out.println("An error occurred: " + e.getMessage());
+        }
+    }
+}
+
+
+Practical 5: WAP to create a base class for shapes, then create 2 subclasses inheriting it. Implement a method to calculate the area in a shape and overload it in the subclasses.
+class Shape {
+    void area() {
+        System.out.println("Area not defined for generic shape.");
+    }
+}
+
+class Circle extends Shape {
+    void area(double radius) {
+        double result = Math.PI * radius * radius;
+        System.out.println("Area of Circle: " + result);
+    }
+}
+
+class Rectangle extends Shape {
+    void area(double length, double width) {
+        double result = length * width;
+        System.out.println("Area of Rectangle: " + result);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Circle c = new Circle();
+        Rectangle r = new Rectangle();
+
+        c.area(5);
+        r.area(4, 6);
+    }
+}
+
+
